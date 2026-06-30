@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serbia Visa Type C Application</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.25);
+            --glass-strong: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.35);
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --text-tertiary: #888888;
+            --accent: #2563eb;
+            --accent-soft: rgba(37, 99, 235, 0.12);
+            --accent-glow: rgba(37, 99, 235, 0.2);
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --radius: 28px;
+            --radius-md: 20px;
+            --radius-sm: 14px;
+            --radius-xs: 10px;
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text-primary); line-height: 1.5; min-height: 100vh;
+            -webkit-font-smoothing: antialiased; background: #f0f4f8;
+            position: relative; overflow-x: hidden;
+        }
+        .blob-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; animation: blobFloat 20s ease-in-out infinite; }
+        .blob-1 { width: 600px; height: 600px; background: linear-gradient(135deg, #dbeafe, #c7d2fe); top: -10%; left: -10%; animation-delay: 0s; }
+        .blob-2 { width: 500px; height: 500px; background: linear-gradient(135deg, #fce7f3, #ddd6fe); top: 30%; right: -15%; animation-delay: -7s; }
+        .blob-3 { width: 450px; height: 450px; background: linear-gradient(135deg, #dcfce7, #fef3c7); bottom: 10%; left: 20%; animation-delay: -14s; }
+        .blob-4 { width: 350px; height: 350px; background: linear-gradient(135deg, #e0f2fe, #fef9c3); top: 60%; right: 10%; animation-delay: -5s; }
+        @keyframes blobFloat { 0%, 100% { transform: translate(0, 0) scale(1); } 25% { transform: translate(30px, -40px) scale(1.05); } 50% { transform: translate(-20px, 20px) scale(0.95); } 75% { transform: translate(40px, 30px) scale(1.02); } }
+        .header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 18px 0; background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.2) 100%); backdrop-filter: blur(40px) saturate(200%); -webkit-backdrop-filter: blur(40px) saturate(200%); border-bottom: 1px solid rgba(255,255,255,0.4); transition: var(--transition); }
+        .header-inner { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-icon { width: 36px; height: 36px; background: linear-gradient(135deg, #2563eb, #7c3aed); border-radius: 10px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(37,99,235,0.25); }
+        .brand-icon svg { width: 20px; height: 20px; color: #fff; }
+        .brand-text { font-size: 18px; font-weight: 800; letter-spacing: -0.5px; color: var(--text-primary); }
+        .brand-text span { color: var(--accent); }
+        .header-badge { font-size: 12px; font-weight: 600; color: var(--text-secondary); background: rgba(255,255,255,0.5); padding: 6px 14px; border-radius: 100px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: rgba(0,0,0,0.03); z-index: 1001; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #7c3aed, #2563eb); background-size: 200% 100%; border-radius: 0 2px 2px 0; transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1); width: 0%; animation: shimmer 3s linear infinite; }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .container { max-width: 800px; margin: 0 auto; padding: 110px 20px 80px; position: relative; z-index: 1; }
+        .hero { text-align: center; margin-bottom: 44px; animation: fadeUp 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
+        .hero h1 { font-size: 38px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 10px; background: linear-gradient(135deg, #1a1a1a, #4a4a4a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 15px; color: var(--text-secondary); max-width: 420px; margin: 0 auto; }
+        .stepper-wrap { margin-bottom: 36px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+        .stepper { display: flex; gap: 8px; min-width: max-content; justify-content: center; }
+        .step { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 100px; font-size: 12px; font-weight: 600; color: var(--text-tertiary); background: var(--glass); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); cursor: pointer; transition: var(--transition); user-select: none; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+        .step:hover { background: var(--glass-strong); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+        .step.active { background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(124,58,237,0.15)); color: var(--accent); border-color: rgba(37,99,235,0.25); box-shadow: 0 4px 16px rgba(37,99,235,0.1); }
+        .step.completed { background: linear-gradient(135deg, rgba(22,163,74,0.12), rgba(22,163,74,0.08)); color: var(--success); border-color: rgba(22,163,74,0.2); }
+        .step-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.4; transition: var(--transition); }
+        .step.active .step-dot, .step.completed .step-dot { opacity: 1; transform: scale(1.2); }
+        .card { background: var(--glass); backdrop-filter: blur(30px) saturate(160%); -webkit-backdrop-filter: blur(30px) saturate(160%); border-radius: var(--radius); border: 1px solid var(--glass-border); box-shadow: 0 8px 32px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.4); padding: 32px; margin-bottom: 20px; transition: var(--transition); animation: fadeUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) both; position: relative; overflow: hidden; }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent); }
+        .card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.5); border-color: var(--glass-border-hover); transform: translateY(-3px); }
+        .card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 6px; }
+        .card-icon { width: 48px; height: 48px; border-radius: 16px; background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(124,58,237,0.12)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(37,99,235,0.1); box-shadow: 0 4px 12px rgba(37,99,235,0.08); transition: var(--transition); }
+        .card:hover .card-icon { transform: scale(1.05) rotate(-2deg); box-shadow: 0 6px 16px rgba(37,99,235,0.12); }
+        .card-icon svg { width: 24px; height: 24px; color: var(--accent); }
+        .card-title { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; color: var(--text-primary); }
+        .card-subtitle { font-size: 13px; color: var(--text-secondary); margin-left: 64px; margin-bottom: 28px; font-weight: 400; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+        .form-grid .full { grid-column: 1 / -1; }
+        @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; gap: 14px; } .hero h1 { font-size: 28px; } .card { padding: 24px; border-radius: 22px; } .container { padding: 100px 16px 60px; } }
+        .field { position: relative; }
+        .field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; letter-spacing: -0.15px; }
+        .field label .req { color: var(--danger); margin-left: 2px; font-weight: 700; }
+        .field input, .field select, .field textarea { width: 100%; padding: 12px 16px; font-size: 15px; font-family: inherit; font-weight: 400; color: var(--text-primary); background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(0, 0, 0, 0.05); border-radius: var(--radius-xs); outline: none; transition: var(--transition); -webkit-appearance: none; appearance: none; }
+        .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); background: rgba(255, 255, 255, 0.75); box-shadow: 0 0 0 4px var(--accent-glow), 0 1px 3px rgba(0,0,0,0.04); }
+        .field input::placeholder, .field textarea::placeholder { color: #b0b0b0; font-weight: 400; }
+        .field select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23888888' d='M5 6L0 0h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 38px; }
+        .field textarea { resize: vertical; min-height: 90px; }
+        .field-hint { font-size: 11px; color: var(--text-tertiary); margin-top: 4px; font-weight: 400; }
+        .option-group { display: flex; flex-direction: column; gap: 8px; }
+        .option-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: rgba(255, 255, 255, 0.35); border: 1px solid rgba(0, 0, 0, 0.04); border-radius: var(--radius-xs); cursor: pointer; transition: var(--transition); }
+        .option-item:hover { border-color: rgba(37, 99, 235, 0.2); background: rgba(255, 255, 255, 0.6); transform: translateX(2px); }
+        .option-item input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+        .option-item label { font-size: 14px; font-weight: 500; cursor: pointer; flex: 1; color: var(--text-primary); line-height: 1.4; }
+        .option-item .desc { font-size: 12px; color: var(--text-tertiary); font-weight: 400; display: block; margin-top: 2px; }
+        .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; background: rgba(255, 255, 255, 0.35); border: 1px solid rgba(0, 0, 0, 0.04); border-radius: var(--radius-xs); margin-bottom: 10px; transition: var(--transition); cursor: pointer; }
+        .toggle-row:hover { background: rgba(255, 255, 255, 0.55); border-color: rgba(0,0,0,0.08); }
+        .toggle-row label:first-child { font-size: 14px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+        .toggle-switch { position: relative; width: 52px; height: 32px; flex-shrink: 0; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.12); border-radius: 32px; transition: 0.35s cubic-bezier(0.23, 1, 0.32, 1); box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); }
+        .toggle-slider:before { content: ""; position: absolute; height: 28px; width: 28px; left: 2px; bottom: 2px; background: #fff; border-radius: 50%; transition: 0.35s cubic-bezier(0.23, 1, 0.32, 1); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+        .toggle-switch input:checked + .toggle-slider { background: var(--success); }
+        .toggle-switch input:checked + .toggle-slider:before { transform: translateX(20px); }
+        .conditional { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease; opacity: 0; }
+        .conditional.open { max-height: 900px; opacity: 1; margin-top: 16px; }
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent); margin: 24px 0; }
+        .sub-title { font-size: 11px; font-weight: 700; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 1px; margin: 22px 0 14px; }
+        .btn-group { display: flex; gap: 12px; justify-content: flex-end; margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(0,0,0,0.04); }
+        .btn { padding: 12px 28px; font-size: 15px; font-weight: 600; font-family: inherit; border-radius: var(--radius-xs); border: none; cursor: pointer; transition: var(--transition); outline: none; display: inline-flex; align-items: center; gap: 8px; letter-spacing: -0.2px; }
+        .btn-primary { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; box-shadow: 0 4px 20px rgba(37,99,235,0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,99,235,0.4); }
+        .btn-primary:active { transform: translateY(0) scale(0.97); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.5); color: var(--text-primary); border: 1px solid rgba(0,0,0,0.06); backdrop-filter: blur(10px); }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.7); border-color: rgba(0,0,0,0.1); }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+        .section { display: none; }
+        .section.active { display: block; }
+        .note-box { background: rgba(217, 119, 6, 0.06); border: 1px solid rgba(217, 119, 6, 0.12); border-radius: var(--radius-xs); padding: 16px; font-size: 12px; color: #7a4a00; margin-bottom: 20px; line-height: 1.5; backdrop-filter: blur(10px); }
+        .note-box strong { color: #5a3600; font-weight: 700; }
+        .child-entry { background: rgba(255, 255, 255, 0.35); border: 1px solid rgba(0, 0, 0, 0.04); border-radius: var(--radius-sm); padding: 20px; margin-bottom: 12px; transition: var(--transition); }
+        .child-entry:hover { background: rgba(255, 255, 255, 0.55); border-color: rgba(0,0,0,0.08); transform: translateX(2px); }
+        .child-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .child-header h4 { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+        .btn-small { padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 8px; border: none; cursor: pointer; background: rgba(255,255,255,0.5); color: var(--text-primary); transition: var(--transition); display: inline-flex; align-items: center; gap: 4px; backdrop-filter: blur(10px); border: 1px solid rgba(0,0,0,0.05); }
+        .btn-small:hover { background: rgba(255,255,255,0.7); }
+        .btn-remove { background: rgba(220, 38, 38, 0.08); color: var(--danger); }
+        .btn-remove:hover { background: rgba(220, 38, 38, 0.15); }
+        .spinner { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; display: none; }
+        .btn-primary.loading .spinner { display: inline-block; }
+        .btn-primary.loading .btn-text { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(120px); background: rgba(26, 26, 26, 0.92); backdrop-filter: blur(24px); color: #fff; padding: 14px 26px; border-radius: 100px; font-size: 13px; font-weight: 500; box-shadow: 0 8px 32px rgba(0,0,0,0.2); z-index: 2000; transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease; opacity: 0; white-space: nowrap; }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast.error { background: rgba(220, 38, 38, 0.92); }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; }
+        .modal-overlay.show { opacity: 1; visibility: visible; }
+        .modal-content { background: var(--glass-strong); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); border-radius: var(--radius-md); border: 1px solid var(--glass-border); box-shadow: 0 24px 64px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.5); padding: 48px 40px; text-align: center; max-width: 480px; width: 90%; transform: scale(0.85) translateY(20px); transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); }
+        .modal-overlay.show .modal-content { transform: scale(1) translateY(0); }
+        .modal-icon { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--success), #22c55e); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 8px 24px rgba(22,163,74,0.3); animation: modalPop 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0.15s both; }
+        .modal-icon svg { width: 28px; height: 28px; color: #fff; }
+        .modal-content h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.5px; animation: modalFadeUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both; }
+        .modal-content p { font-size: 15px; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.5; animation: modalFadeUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0.3s both; }
+        .modal-content .btn { animation: modalFadeUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0.4s both; min-width: 120px; justify-content: center; }
+        .email-card { background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(124,58,237,0.08)); border: 2px dashed rgba(37,99,235,0.2); border-radius: var(--radius-sm); padding: 32px; text-align: center; margin-bottom: 24px; transition: var(--transition); }
+        .email-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.1); }
+        .email-icon { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, var(--accent), #7c3aed); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 4px 16px rgba(37,99,235,0.25); }
+        .email-icon svg { width: 28px; height: 28px; color: #fff; }
+        .email-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .email-card p { font-size: 14px; color: var(--text-secondary); margin-bottom: 16px; }
+        .email-address { display: inline-block; font-size: 16px; font-weight: 700; color: var(--accent); background: rgba(255,255,255,0.5); padding: 10px 24px; border-radius: 100px; border: 1px solid rgba(37,99,235,0.15); cursor: pointer; transition: var(--transition); user-select: all; }
+        .email-address:hover { background: rgba(255,255,255,0.8); transform: scale(1.02); }
+        .doc-list-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 20px; }
+        .doc-list-item { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: rgba(255,255,255,0.3); border: 1px solid rgba(0,0,0,0.04); border-radius: 8px; font-size: 12px; font-weight: 500; color: var(--text-secondary); transition: var(--transition); }
+        .doc-list-item:hover { background: rgba(255,255,255,0.5); border-color: rgba(37,99,235,0.15); }
+        .doc-list-item svg { color: var(--accent); opacity: 0.7; flex-shrink: 0; }
+        .doc-list-item .req-mark { color: var(--danger); font-weight: 700; margin-left: 2px; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes modalPop { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes modalFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .stepper { gap: 4px; } .step { padding: 6px 12px; font-size: 11px; } .step span { display: none; } .btn-group { flex-direction: column-reverse; } .btn { width: 100%; justify-content: center; } .header-badge { display: none; } .card-icon { width: 40px; height: 40px; border-radius: 12px; } .card-icon svg { width: 20px; height: 20px; } .doc-list-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="blob-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+                <div class="brand-text">Serbia <span>Visa</span></div>
+            </div>
+            <div class="header-badge">Type C - Short Stay</div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="hero" id="formHero">
+            <h1>Application for visa type C</h1>
+            <p>Complete your Serbia Type C short-stay visa application. All fields are optional - fill what you can.</p>
+        </div>
+        <div class="stepper-wrap">
+            <div class="stepper" id="stepper">
+                <div class="step active" data-step="1" onclick="goToStep(1)"><div class="step-dot"></div><span>Travel purpose</span></div>
+                <div class="step" data-step="2" onclick="goToStep(2)"><div class="step-dot"></div><span>Personal data</span></div>
+                <div class="step" data-step="3" onclick="goToStep(3)"><div class="step-dot"></div><span>Travel documents</span></div>
+                <div class="step" data-step="4" onclick="goToStep(4)"><div class="step-dot"></div><span>Visa information</span></div>
+                <div class="step" data-step="5" onclick="goToStep(5)"><div class="step-dot"></div><span>Add documents</span></div>
+            </div>
+        </div>
+        <form id="visaForm" onsubmit="return false;">
+
+            <div class="section active" data-section="1">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/></svg>
+                        </div>
+                        <div class="card-title">Travel Purpose</div>
+                    </div>
+                    <div class="card-subtitle">Select the purpose of your trip to the Republic of Serbia</div>
+                    <div class="form-grid">
+                        <div class="field full">
+                            <label>Travel purpose</label>
+                            <select name="travel_purpose">
+                                <option value="" disabled selected>Select travel purpose</option>
+                                <option value="tourism">Travel for tourist or private reasons</option>
+                                <option value="business">Business / Commercial activities</option>
+                                <option value="visit">Visit to family or friends</option>
+                                <option value="cultural">Cultural, sports, political or scientific activities</option>
+                                <option value="medical">Medical treatment / Health reasons</option>
+                                <option value="transit">Airport transit / Transit through Serbia</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">
+                        <span class="btn-text">Next step</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="section" data-section="2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <div class="card-title">Personal Information</div>
+                    </div>
+                    <div class="card-subtitle">Your identity and contact details as shown in your passport</div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Last name</label>
+                            <input type="text" name="last_name" placeholder="As shown in passport">
+                        </div>
+                        <div class="field">
+                            <label>Last name at birth</label>
+                            <input type="text" name="last_name_birth" placeholder="Maiden / Birth surname">
+                        </div>
+                        <div class="field">
+                            <label>First name(s)</label>
+                            <input type="text" name="first_name" placeholder="As shown in passport">
+                        </div>
+                        <div class="field">
+                            <label>Gender</label>
+                            <select name="gender">
+                                <option value="" disabled selected>Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Date of birth</label>
+                            <input type="date" name="dob">
+                        </div>
+                        <div class="field">
+                            <label>Marital status</label>
+                            <select name="marital_status">
+                                <option value="" disabled selected>Select</option>
+                                <option value="single">Single</option>
+                                <option value="married">Married</option>
+                                <option value="divorced">Divorced</option>
+                                <option value="widowed">Widowed</option>
+                                <option value="separated">Separated</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Country of birth</label>
+                            <input type="text" name="birth_country">
+                        </div>
+                        <div class="field">
+                            <label>Place of birth</label>
+                            <input type="text" name="birth_place" placeholder="City, Country">
+                        </div>
+                        <div class="field">
+                            <label>Citizenship</label>
+                            <input type="text" name="citizenship">
+                        </div>
+                        <div class="field">
+                            <label>Original citizenship</label>
+                            <input type="text" name="original_citizenship">
+                        </div>
+                        <div class="field full">
+                            <label>Address</label>
+                            <input type="text" name="address" placeholder="Street, City, Postal Code, Country">
+                        </div>
+                        <div class="field">
+                            <label>Telephone</label>
+                            <input type="tel" name="telephone" placeholder="+1 234 567 8900">
+                        </div>
+                        <div class="field">
+                            <label>E-mail address</label>
+                            <input type="email" name="email" placeholder="your@email.com">
+                        </div>
+                        <div class="field">
+                            <label>Father's first name</label>
+                            <input type="text" name="father_first_name">
+                        </div>
+                        <div class="field">
+                            <label>Mother's first name</label>
+                            <input type="text" name="mother_first_name">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="card-title">Family Data</div>
+                    </div>
+                    <div class="card-subtitle">Spouse and children information (if applicable)</div>
+                    <div class="toggle-row" onclick="document.getElementById('hasFamily').click()">
+                        <label>Do you have a family?</label>
+                        <label class="toggle-switch" onclick="event.stopPropagation()">
+                            <input type="checkbox" name="has_family" id="hasFamily" onchange="toggleConditional('hasFamily','familyDetails')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="conditional" id="familyDetails">
+                        <div class="sub-title">Spouse / Partner</div>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label>Spouse's last name</label>
+                                <input type="text" name="spouse_last_name">
+                            </div>
+                            <div class="field">
+                                <label>Spouse's last name at birth</label>
+                                <input type="text" name="spouse_last_name_birth">
+                            </div>
+                            <div class="field">
+                                <label>Spouse's first name</label>
+                                <input type="text" name="spouse_first_name">
+                            </div>
+                            <div class="field">
+                                <label>Spouse's date of birth</label>
+                                <input type="date" name="spouse_dob">
+                            </div>
+                            <div class="field">
+                                <label>Spouse's country of birth</label>
+                                <input type="text" name="spouse_birth_country">
+                            </div>
+                            <div class="field">
+                                <label>Spouse's place of birth</label>
+                                <input type="text" name="spouse_birth_place">
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="toggle-row" onclick="document.getElementById('hasChildren').click()">
+                            <label>Do you have children?</label>
+                            <label class="toggle-switch" onclick="event.stopPropagation()">
+                                <input type="checkbox" name="has_children" id="hasChildren" onchange="toggleConditional('hasChildren','childrenContainer')">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="conditional" id="childrenContainer">
+                            <div id="childrenList"></div>
+                            <button type="button" class="btn-small" onclick="addChild()" style="margin-top:8px;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Add Child
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
+                        <div class="card-title">Employment Information</div>
+                    </div>
+                    <div class="card-subtitle">Your current occupation and employer details</div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Current profession</label>
+                            <input type="text" name="profession" placeholder="e.g., Student, Engineer">
+                        </div>
+                        <div class="field">
+                            <label>Employer's company</label>
+                            <input type="text" name="employer_company">
+                        </div>
+                        <div class="field full">
+                            <label>Employer's address</label>
+                            <input type="text" name="employer_address">
+                        </div>
+                        <div class="field">
+                            <label>Employer's telephone number</label>
+                            <input type="tel" name="employer_phone">
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                        <span>Previous step</span>
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">
+                        <span class="btn-text">Next step</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="section" data-section="3">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="20" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <div class="card-title">Information about travel documents</div>
+                    </div>
+                    <div class="card-subtitle">Passport and permit details</div>
+                    <div class="note-box">
+                        <strong>Note:</strong> The travel document must have been issued in the last 10 years and must have two consecutive blank pages. It must be valid for at least three months after the intended date of departure from the Republic of Serbia.
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Type of travel document</label>
+                            <select name="doc_type">
+                                <option value="" disabled selected>Select type</option>
+                                <option value="national">National Passport</option>
+                                <option value="diplomatic">Diplomatic Passport</option>
+                                <option value="official">Official Passport</option>
+                                <option value="service">Service Passport</option>
+                                <option value="emergency">Emergency Travel Document</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Travel document number</label>
+                            <input type="text" name="doc_number">
+                        </div>
+                        <div class="field">
+                            <label>Country of issue of travel document</label>
+                            <input type="text" name="doc_country_issue">
+                        </div>
+                        <div class="field">
+                            <label>Place of issue of travel document</label>
+                            <input type="text" name="doc_place_issue">
+                        </div>
+                        <div class="field">
+                            <label>Date of issue</label>
+                            <input type="date" name="doc_date_issue">
+                        </div>
+                        <div class="field">
+                            <label>Valid until</label>
+                            <input type="date" name="doc_expiry">
+                            <div class="field-hint">Must be valid at least 3 months after departure</div>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="toggle-row" onclick="document.getElementById('livesAbroad').click()">
+                        <label>Do you live in a country other than your country of origin?</label>
+                        <label class="toggle-switch" onclick="event.stopPropagation()">
+                            <input type="checkbox" name="lives_abroad" id="livesAbroad" onchange="toggleConditional('livesAbroad','abroadDetails')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="conditional" id="abroadDetails">
+                        <div class="form-grid">
+                            <div class="field full">
+                                <label>Country of residence</label>
+                                <input type="text" name="residence_country_detail">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                        <span>Previous step</span>
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">
+                        <span class="btn-text">Next step</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="section" data-section="4">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        </div>
+                        <div class="card-title">Information about the visa for which you apply</div>
+                    </div>
+                    <div class="card-subtitle">Details about your intended stay in Serbia</div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Diplomatic and Consular Representation Office of the Republic of Serbia in</label>
+                            <input type="text" name="consular_office" placeholder="e.g., ABU DHABI">
+                        </div>
+                        <div class="field">
+                            <label>Visa type</label>
+                            <input type="text" value="Visa C - Short Stay" disabled style="background:rgba(0,0,0,0.02);color:var(--text-tertiary);">
+                        </div>
+                        <div class="field">
+                            <label>Travel purpose</label>
+                            <input type="text" name="visa_travel_purpose" placeholder="Auto-filled from Step 1" readonly style="background:rgba(0,0,0,0.02);color:var(--text-tertiary);">
+                        </div>
+                        <div class="field">
+                            <label>Number of days of stay</label>
+                            <input type="number" name="stay_days" min="1" max="90" placeholder="e.g., 5">
+                        </div>
+                        <div class="field">
+                            <label>Date of arrival in the Republic of Serbia</label>
+                            <input type="date" name="arrival_date">
+                        </div>
+                        <div class="field">
+                            <label>Date of departure from the Republic of Serbia</label>
+                            <input type="date" name="departure_date">
+                        </div>
+                        <div class="field">
+                            <label>Border crossing</label>
+                            <input type="text" name="border_crossing" placeholder="e.g., Belgrade Nikola Tesla Airport">
+                        </div>
+                        <div class="field">
+                            <label>Means of transport</label>
+                            <select name="transport">
+                                <option value="" disabled selected>Select transport</option>
+                                <option value="airplane">Airplane</option>
+                                <option value="car">Car</option>
+                                <option value="bus">Bus</option>
+                                <option value="train">Train</option>
+                                <option value="ship">Ship / Ferry</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Other visas issued in the previous three years</label>
+                            <select name="previous_visas_three_years">
+                                <option value="" disabled selected>Select</option>
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        </div>
+                        <div class="card-title">Information on previous stay in the Republic of Serbia</div>
+                    </div>
+                    <div class="toggle-row" onclick="document.getElementById('previousStay').click()">
+                        <label>Have you previously stayed in the Republic of Serbia?</label>
+                        <label class="toggle-switch" onclick="event.stopPropagation()">
+                            <input type="checkbox" name="previous_stay" id="previousStay" onchange="toggleConditional('previousStay','previousStayDetails')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="conditional" id="previousStayDetails">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label>Municipality</label>
+                                <input type="text" name="prev_municipality">
+                            </div>
+                            <div class="field">
+                                <label>Settlement</label>
+                                <input type="text" name="prev_settlement">
+                            </div>
+                            <div class="field">
+                                <label>Street</label>
+                                <input type="text" name="prev_street">
+                            </div>
+                            <div class="field">
+                                <label>House number</label>
+                                <input type="text" name="prev_house_number">
+                            </div>
+                            <div class="field">
+                                <label>Last year of residence</label>
+                                <input type="number" name="prev_residence_year" min="1900" max="2099" placeholder="YYYY">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                        <span>Previous step</span>
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">
+                        <span class="btn-text">Next step</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="section" data-section="5">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        </div>
+                        <div class="card-title">Documents</div>
+                    </div>
+                    <div class="card-subtitle">Maximum 1 file per document. The total size of all uploaded documents must not exceed 5MB.</div>
+
+                    <div class="email-card">
+                        <div class="email-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <h3>Send Documents by Email</h3>
+                        <p>Please gather all the documents listed below and send them to:</p>
+                        <div class="email-address" onclick="copyEmail()">letsmoveabroad@hotmail.com</div>
+                        <p style="margin-top:12px; font-size:12px; color:var(--text-tertiary);">Click the email to copy. Attach all files in a single email with your Full Name in the subject line.</p>
+                    </div>
+
+                    <div class="doc-list-grid">
+                        <div class="doc-list-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            <span>Face photo <span class="req-mark">*</span> <span style="color:var(--text-tertiary);font-size:11px">(jpg, jpeg, png, tiff)</span></span>
+                        </div>
+                        <div class="doc-list-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="20" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span>The first page of the travel document / passport <span class="req-mark">*</span></span>
+                        </div>
+                        <div class="doc-list-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <span>Invitation letter / Proof of accommodation / Tourist agency confirmation <span class="req-mark">*</span></span>
+                        </div>
+                        <div class="doc-list-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                            <span>Evidence of funds available for maintenance during the intended stay</span>
+                        </div>
+                        <div class="doc-list-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m15 7-5-5-5 5"/></svg>
+                            <span>Return or multi-trip ticket / Driver's license & vehicle insurance (if traveling by private car)</span>
+                        </div>
+                        <div class="doc-list-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <span>Certificate of travel health insurance <span class="req-mark">*</span></span>
+                        </div>
+                        <div class="doc-list-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            <span>Additional document 1</span>
+                        </div>
+                        <div class="doc-list-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            <span>Additional document 2</span>
+                        </div>
+                        <div class="doc-list-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            <span>Additional document 3</span>
+                        </div>
+                    </div>
+
+                    <div class="note-box">
+                        <strong>Important:</strong> Diplomatic and consular representation office may additionally request the supplementation of documents that have not been attached. All fields marked with <span class="req-mark">*</span> are mandatory.
+                    </div>
+
+                    <div class="divider"></div>
+                    <div class="sub-title">Declaration</div>
+                    <div class="option-group">
+                        <div class="option-item">
+                            <input type="checkbox" name="declaration" id="declaration">
+                            <label for="declaration">I declare that all information provided is true and accurate. I understand that providing false information may result in visa refusal or legal consequences. <span class="desc">All mandatory fields are completed to the best of my knowledge.</span></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                        <span>Previous step</span>
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="submitForm()" id="submitBtn">
+                        <div class="spinner"></div>
+                        <span class="btn-text">Submit Application</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h2>Application Submitted</h2>
+            <p>Your Serbia Type C visa application has been successfully recorded. Please send your documents to <strong>letsmoveabroad@hotmail.com</strong> if you haven't already.</p>
+            <button class="btn btn-primary" onclick="closeModal()">Done</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============================================
+        // CONFIGURATION - Replace this with your Google Apps Script Web App URL
+        // ============================================
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1Q19LXV-LkBi_4BZWJdOvmtiiLvD0KO6-hCT3nWw7R0SDTwBlpKlcSsN9jDTb2D2Vag/exec";
+
+        let currentStep = 1;
+        const totalSteps = 5;
+        let childCount = 0;
+
+        // ============================================
+        // STEP NAVIGATION (ALL OPTIONAL - NO VALIDATION BLOCKING)
+        // ============================================
+        function updateStepper() {
+            document.querySelectorAll('.step').forEach(step => {
+                const stepNum = parseInt(step.dataset.step);
+                step.classList.remove('active', 'completed');
+                if (stepNum === currentStep) step.classList.add('active');
+                else if (stepNum < currentStep) step.classList.add('completed');
+            });
+            document.getElementById('progressFill').style.width = ((currentStep - 1) / (totalSteps - 1) * 100) + '%';
+        }
+
+        function showSection(step) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            const target = document.querySelector('.section[data-section="' + step + '"]');
+            if (target) { target.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+            updateStepper();
+        }
+
+        // NEXT/PREV - Always allowed, no validation blocking
+        function nextStep() {
+            if (currentStep < totalSteps) { currentStep++; showSection(currentStep); }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) { currentStep--; showSection(currentStep); }
+        }
+
+        // CLICK ANY STEP - Always allowed to jump freely between tabs
+        function goToStep(step) {
+            currentStep = step;
+            showSection(step);
+        }
+
+        // ============================================
+        // CONDITIONAL FIELDS (TOGGLES)
+        // ============================================
+        function toggleConditional(checkboxId, containerId) {
+            const cb = document.getElementById(checkboxId);
+            const el = document.getElementById(containerId);
+            if (cb && el) { cb.checked ? el.classList.add('open') : el.classList.remove('open'); }
+        }
+
+        // ============================================
+        // ADD CHILD DYNAMICALLY
+        // ============================================
+        function addChild() {
+            childCount++;
+            const div = document.createElement('div');
+            div.className = 'child-entry';
+            div.innerHTML = `
+                <div class="child-header">
+                    <h4>Child ${childCount}</h4>
+                    <button type="button" class="btn-small btn-remove" onclick="this.closest('.child-entry').remove()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        Remove
+                    </button>
+                </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Child's last name</label>
+                        <input type="text" name="child_last_name_${childCount}">
+                    </div>
+                    <div class="field">
+                        <label>Child's first name</label>
+                        <input type="text" name="child_first_name_${childCount}">
+                    </div>
+                    <div class="field">
+                        <label>Date of birth</label>
+                        <input type="date" name="child_dob_${childCount}">
+                    </div>
+                </div>`;
+            document.getElementById('childrenList').appendChild(div);
+        }
+
+        // ============================================
+        // EMAIL COPY
+        // ============================================
+        function copyEmail() {
+            navigator.clipboard.writeText('letsmoveabroad@hotmail.com').then(() => {
+                showToast('Email copied to clipboard!');
+            }).catch(() => {
+                showToast('letsmoveabroad@hotmail.com');
+            });
+        }
+
+        // ============================================
+        // TOAST NOTIFICATIONS
+        // ============================================
+        function showToast(msg, type) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; 
+            t.className = 'toast show' + (type ? ' ' + type : '');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // ============================================
+        // FORM SUBMISSION TO GOOGLE SHEETS
+        // ============================================
+        async function submitForm() {
+            const btn = document.getElementById('submitBtn');
+            btn.classList.add('loading'); 
+            btn.disabled = true;
+
+            const form = document.getElementById('visaForm');
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            // Handle children array
+            const children = [];
+            for (let i = 1; i <= childCount; i++) {
+                if (data['child_last_name_' + i]) {
+                    children.push({ 
+                        last_name: data['child_last_name_' + i], 
+                        first_name: data['child_first_name_' + i], 
+                        dob: data['child_dob_' + i] 
+                    });
+                }
+            }
+            data.children = JSON.stringify(children);
+            data.submission_date = new Date().toISOString();
+
+            try {
+                if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_YOUR')) {
+                    throw new Error('Please add your Google Apps Script Web App URL first.');
+                }
+
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(data),
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    mode: 'no-cors'
+                });
+
+                // Since no-cors hides the response, we show success after fetch completes
+                document.getElementById('successModal').classList.add('show');
+                showToast('Application submitted successfully!');
+
+            } catch (e) {
+                console.error(e);
+                showToast("Network error. Please try again.", "error");
+            } finally {
+                btn.classList.remove('loading'); 
+                btn.disabled = false;
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('show');
+        }
+
+        // ============================================
+        // INIT
+        // ============================================
+        updateStepper();
+
+        // Auto-fill travel purpose in step 4 from step 1
+        document.querySelector('select[name="travel_purpose"]')?.addEventListener('change', function() {
+            const visaPurpose = document.querySelector('input[name="visa_travel_purpose"]');
+            if (visaPurpose) visaPurpose.value = this.options[this.selectedIndex].text;
+        });
+    </script>
+</body>
+</html>
